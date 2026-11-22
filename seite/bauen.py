@@ -32,7 +32,7 @@ GITHUB = "https://github.com/rony-x2/DAWUM-API-Home-Assistant"
 KOMPONENTE = WURZEL / "custom_components" / "dawum"
 KARTE = KOMPONENTE / "frontend" / "dawum-card.js"
 API = "https://api.dawum.de/newest_surveys.json"
-V_CSS, V_JS = 1, 1
+V_CSS, V_JS = 1, 2
 BESCHREIBUNG = (
     "Wahlumfragen aus der DAWUM-Datenbank in Home Assistant: jüngste Umfrage und 14-Tage-Trend je Parlament "
     "und Partei als Sensoren, mit Balkenkarte fürs Dashboard und Ereignis bei jeder neuen Umfrage."

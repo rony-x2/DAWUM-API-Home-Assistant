@@ -71,9 +71,9 @@ for (const b of document.querySelectorAll('[data-kopie]')) {
         const reihe = zeitraum.map((u) => summe(u.Results, ids[i])).filter((w) => w !== null);
         const trend = reihe.length ? Math.round((reihe.reduce((a, b) => a + b, 0) / reihe.length) * 10) / 10 : null;
         const u = `sensor.umfrage_${pslug}_${slug}`, t = `sensor.trend_${pslug}_${slug}`;
-        states[u] = { entity_id: u, state: wert === null ? 'unknown' : String(Math.round(wert * 10) / 10), last_updated: 'demo',
+        states[u] = { entity_id: u, state: wert === null ? 'unavailable' : String(Math.round(wert * 10) / 10), last_updated: 'demo',
           attributes: kopf ? { parlament: pname, partei, ...kopf, unit_of_measurement: '%' } : { unit_of_measurement: '%' } };
-        states[t] = { entity_id: t, state: trend === null ? 'unknown' : String(trend), last_updated: 'demo',
+        states[t] = { entity_id: t, state: trend === null ? 'unavailable' : String(trend), last_updated: 'demo',
           attributes: { parlament: pname, partei, umfragen: reihe.length, seit, tage: TAGE, unit_of_measurement: '%' } };
       });
     }
