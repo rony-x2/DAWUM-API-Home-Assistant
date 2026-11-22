@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DAWUM-Wahlumfragen einrichten",
+        "description": "Wahlumfragen aus der freien Datenbank von {seite} (Lizenz ODC-ODbL). Je Parlament und Partei entstehen zwei Sensoren: die jüngste Umfrage und der Trend als Mittelwert. Die Entitäts-IDs sind dieselben wie beim früheren YAML-Paket.",
+        "data": {
+          "parlamente": "Parlamente",
+          "parteien": "Parteien",
+          "trend_tage": "Trend-Zeitraum",
+          "intervall": "Abrufabstand"
+        },
+        "data_description": {
+          "parlamente": "Bundestag und Landtage.",
+          "parteien": "Reihenfolge wie in der Karte.",
+          "trend_tage": "Tage, über die der Trend gemittelt wird.",
+          "intervall": "In Minuten; die Daten ändern sich höchstens einige Male am Tag."
+        }
+      }
+    },
+    "error": {
+      "kein_parlament": "Bitte mindestens ein Parlament wählen.",
+      "keine_partei": "Bitte mindestens eine Partei wählen.",
+      "nicht_erreichbar": "Die DAWUM-API ist gerade nicht erreichbar. Bitte später erneut versuchen.",
+      "ungueltig": "Die Antwort der DAWUM-API ist unbrauchbar."
+    },
+    "abort": {
+      "single_instance_allowed": "DAWUM ist schon eingerichtet. Die Auswahl lässt sich über „Konfigurieren“ ändern."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DAWUM anpassen",
+        "description": "Parlamente und Parteien hinzufügen oder entfernen.",
+        "data": {
+          "parlamente": "Parlamente",
+          "parteien": "Parteien",
+          "trend_tage": "Trend-Zeitraum",
+          "intervall": "Abrufabstand"
+        },
+        "data_description": {
+          "parlamente": "Bundestag und Landtage.",
+          "parteien": "Reihenfolge wie in der Karte.",
+          "trend_tage": "Tage, über die der Trend gemittelt wird.",
+          "intervall": "In Minuten; die Daten ändern sich höchstens einige Male am Tag."
+        }
+      }
+    },
+    "error": {
+      "kein_parlament": "Bitte mindestens ein Parlament wählen.",
+      "keine_partei": "Bitte mindestens eine Partei wählen."
+    }
+  },
+  "entity": {
+    "event": {
+      "neue_umfrage": {
+        "name": "Neue Umfrage",
+        "state_attributes": {
+          "event_type": {
+            "name": "Art",
+            "state": {
+              "umfrage": "Umfrage"
+            }
+          },
+          "parlament": {
+            "name": "Parlament"
+          },
+          "parlament_id": {
+            "name": "Parlament (Kennung)"
+          },
+          "umfrage_id": {
+            "name": "Umfrage (Kennung)"
+          },
+          "datum": {
+            "name": "Datum"
+          },
+          "institut": {
+            "name": "Institut"
+          },
+          "auftraggeber": {
+            "name": "Auftraggeber"
+          },
+          "methode": {
+            "name": "Methode"
+          },
+          "befragte": {
+            "name": "Befragte"
+          },
+          "zeitraum_von": {
+            "name": "Befragt ab"
+          },
+          "zeitraum_bis": {
+            "name": "Befragt bis"
+          },
+          "ergebnisse": {
+            "name": "Ergebnisse"
+          },
+          "text": {
+            "name": "Ergebnisse als Text"
+          },
+          "partei": {
+            "name": "Partei"
+          },
+          "umfragen": {
+            "name": "Umfragen"
+          },
+          "seit": {
+            "name": "Seit"
+          },
+          "tage": {
+            "name": "Tage"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "yaml_paket_aktiv": {
+      "title": "Das YAML-Paket für DAWUM ist noch aktiv",
+      "description": "Das frühere YAML-Paket stellt noch {anzahl} Sensoren mit denselben Entitäts-IDs bereit. Bitte packages/dawum_umfragen.yaml entfernen und Home Assistant neu starten; die Integration übernimmt dann die Entitäts-IDs samt Verlauf."
+    }
+  },
+  "exceptions": {
+    "abruf_fehlgeschlagen": {
+      "message": "Die DAWUM-API ließ sich nicht abrufen."
+    }
+  }
+}

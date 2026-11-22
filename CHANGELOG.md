@@ -4,6 +4,25 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [6.0.0] – 2026-11-22
+
+Aus dem YAML-Paket wird eine eigene Integration, installierbar über den Marketplace.
+
+### Geändert
+- **Das YAML-Paket entfällt.** `packages/dawum_umfragen.yaml` und `tools/generate_package.py` sind ersetzt
+  durch `custom_components/dawum`. Das Paket bleibt in Version 5.0.0 erhalten.
+- Entitäts-IDs, Namen, Einheiten und Rechenweise bleiben gleich; Verläufe und Langzeitstatistiken laufen
+  weiter. Die Integration übernimmt die IDs, sobald das Paket entfernt ist.
+
+### Hinzugefügt
+- Einrichtung über die Oberfläche: Parlamente, Parteien, Trend-Zeitraum und Abrufabstand wählbar.
+- Attribute an den Sensoren: Institut, Auftraggeber, Datum, Befragte (Umfrage) und Zahl der Umfragen (Trend).
+- Ereignis `dawum_neue_umfrage` und je Parlament eine Event-Entität „Neue Umfrage“.
+- Dashboard-Karte `custom:dawum-card` mit Balken und Umschalter Trend/Umfrage.
+- Automations-Vorlage „Neue Umfrage – Benachrichtigung“.
+- Reparaturhinweis, solange das YAML-Paket noch aktiv ist.
+- Tests, Prüfung mit hassfest und HACS-Action, `hacs.json`, Markenbilder.
+
 ## [5.0.0] – 2026-10-09
 
 ### Behoben
@@ -44,5 +63,6 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt
 
 - Erste Veröffentlichung (Paketversion „v4 – mit Trend-Sensoren“).
 
+[6.0.0]: https://github.com/rony-x2/DAWUM-API-Home-Assistant/compare/5.0.0...6.0.0
 [5.0.0]: https://github.com/rony-x2/DAWUM-API-Home-Assistant/compare/4.0.0...5.0.0
 [4.0.0]: https://github.com/rony-x2/DAWUM-API-Home-Assistant/releases/tag/4.0.0

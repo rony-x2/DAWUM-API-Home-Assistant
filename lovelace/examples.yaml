@@ -1,6 +1,7 @@
 # =============================================================================
 # Lovelace-Beispiele für die DAWUM-Sensoren
 # =============================================================================
+# Die Karten funktionieren mit der Integration (ab 6.0.0) genauso wie mit dem früheren YAML-Paket.
 # Jeweils EINEN Block zwischen den Trennlinien (---) kopieren und im Dashboard
 # über "Karte hinzufügen → Manuell" einfügen (ohne die Kommentarzeilen).
 #

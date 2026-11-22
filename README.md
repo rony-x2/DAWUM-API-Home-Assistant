@@ -1,12 +1,20 @@
 # DAWUM Wahlumfragen für Home Assistant
 
+<img src="custom_components/dawum/brand/icon.png" alt="" width="96" align="right">
+
 Aktuelle Wahlumfragen aus der freien [DAWUM](https://dawum.de)-Datenbank
 in Home Assistant – für den Bundestag und alle 16 Landtage, mit jeweils
 einem Sensor pro Partei und einem 14-Tage-Trend als Mittelwert über
 alle Institute.
 
-Reines YAML-Package, ohne Custom Component, ohne HACS. Eine Datei
-ablegen, neu starten, fertig.
+Projektseite mit Vorführung und Beispielen: [poc.deutschkaemer.info/dawum-home-assistant](https://poc.deutschkaemer.info/dawum-home-assistant/)
+
+> **Ab Version 6.0.0 eine eigene Integration** statt eines YAML-Pakets:
+> Einrichtung über die Oberfläche, installierbar über den Marketplace, mit
+> Dashboard-Karte und Ereignis bei neuen Umfragen. Die Entitäts-IDs bleiben
+> gleich, Verläufe und Langzeitstatistiken laufen weiter. Wer das Paket bisher
+> nutzt, findet unten den [Umstieg](#umstieg-vom-yaml-paket). Das alte Paket
+> liegt weiter in [Version 5.0.0](https://github.com/rony-x2/DAWUM-API-Home-Assistant/releases/tag/5.0.0).
 
 
 ## Vorschau
@@ -26,7 +34,7 @@ Berlin und Hessen.*
 
 ## Was du bekommst
 
-238 Sensor-Entitäten aus einem einzigen REST-Aufruf pro Stunde:
+Bis zu 238 Sensoren aus einem einzigen Abruf pro Stunde – welche Parlamente und Parteien, wählst du bei der Einrichtung:
 
 | Schema | Bedeutung |
 |:--|:--|
@@ -46,41 +54,63 @@ Long-Term Statistics von Home Assistant aufgezeichnet. Verlaufsgraphen
 und Statistik-Karten funktionieren ohne Zusatzkonfiguration.
 
 
-## Voraussetzungen
-
-- Home Assistant 2023.9 oder neuer (für `availability`-Templates bei REST-Sensoren).
-- Aktivierte Packages-Konfiguration in `configuration.yaml` (siehe Installation).
-- Internetzugang vom Home-Assistant-Host zur DAWUM-API.
+Dazu je Parlament ein Ereignis `event.dawum_<parlament>_neue_umfrage` und auf dem
+Bus `dawum_neue_umfrage`, sobald eine neue Umfrage in der Datenbank steht – mit
+Institut, Auftraggeber, Datum, Befragten und den Werten aller Parteien.
 
 
 ## Installation
 
-1. Datei `packages/dawum_umfragen.yaml` in dein Home-Assistant-
-   Konfigurationsverzeichnis kopieren, sodass sie unter
-   `<config>/packages/dawum_umfragen.yaml` liegt.
-   Den Ordner `packages` ggf. neu anlegen.
+**Über den Marketplace:** Einstellungen → Marketplace → ⋮ → Benutzerdefinierte
+Repositories → `https://github.com/rony-x2/DAWUM-API-Home-Assistant`, Typ
+„Integration“. Danach „DAWUM Wahlumfragen“ installieren und Home Assistant neu
+starten.
 
-2. In `configuration.yaml` sicherstellen, dass Packages aktiviert sind:
+**Im Terminal:**
 
-   ```yaml
-   homeassistant:
-     packages: !include_dir_named packages
-   ```
+```bash
+cd /config && mkdir -p custom_components && \
+  curl -fsSL https://github.com/rony-x2/DAWUM-API-Home-Assistant/archive/refs/heads/main.tar.gz | \
+  tar xz --strip-components=2 -C custom_components DAWUM-API-Home-Assistant-main/custom_components/dawum && \
+  ha core restart
+```
 
-3. *Entwicklerwerkzeuge → YAML → Konfiguration prüfen* aufrufen –
-   sollte „Konfiguration gültig!" melden.
-
-4. Home Assistant **vollständig neu starten**. Beim Hinzufügen eines
-   neuen Packages reicht „YAML neu laden" nicht aus.
-
-5. Unter *Entwicklerwerkzeuge → Zustände* nach `umfrage_` oder
-   `trend_` filtern, um die neuen Sensoren zu finden.
+Dann Einstellungen → Geräte & Dienste → Integration hinzufügen → „DAWUM
+Wahlumfragen“: Parlamente, Parteien, Trend-Zeitraum (14 Tage) und Abrufabstand
+(60 Minuten) wählen. Alles lässt sich später über „Konfigurieren“ ändern.
 
 
-## Lovelace-Karten
+## Umstieg vom YAML-Paket
+
+1. `packages/dawum_umfragen.yaml` löschen und Home Assistant neu starten.
+2. Die Integration wie oben installieren und einrichten.
+3. Fertig: Die Integration übernimmt die Entitäts-IDs des Pakets
+   (`sensor.umfrage_…`, `sensor.trend_…`). Karten, Automationen und
+   Langzeitstatistiken laufen weiter, weil Home Assistant sie an der
+   Entitäts-ID festmacht.
+
+Läuft das Paket beim Einrichten noch, meldet eine Reparatur unter
+Einstellungen → System → Reparaturen, dass es entfernt werden sollte.
+
+
+## Dashboard-Karte
+
+Die Integration bringt die Karte `custom:dawum-card` mit: für ein Parlament
+alle Parteien als Balken, mit Umschalter zwischen Trend und jüngster Umfrage.
+
+```yaml
+type: custom:dawum-card
+parlament: bundestag   # Slug wie unten
+art: trend             # oder: umfrage
+umschalter: true       # Trend/Umfrage in der Karte umschalten
+auswahl: false         # Parlament in der Karte wählbar
+```
+
+
+## Weitere Lovelace-Karten
 
 In der Datei `lovelace/examples.yaml` liegen mehrere fertige Karten zum
-Kopieren – jeweils zwischen den Trennlinien (`---`):
+Kopieren – sie funktionieren mit der Integration genauso wie mit dem früheren Paket – jeweils zwischen den Trennlinien (`---`):
 
 - Einfache Liste aller Parteien zum Bundestag (ohne HACS)
 - Balkendiagramm mit `bar-card` (HACS)
@@ -161,6 +191,25 @@ conditions:
               - trigger.from_state.state | float) | abs > 2 }}
 ```
 
+### Neue Umfrage aufs Handy
+
+Ab Version 6.0.0 meldet die Integration jede neue Umfrage als Ereignis.
+Die mitgelieferte Vorlage „DAWUM: Neue Umfrage – Benachrichtigung“ macht
+daraus mit wenigen Klicks eine Automation; von Hand:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: dawum_neue_umfrage
+    event_data:
+      parlament_id: bundestag
+actions:
+  - action: notify.mobile_app_dein_geraet
+    data:
+      title: "Neue Umfrage: {{ trigger.event.data.institut }}"
+      message: "{{ trigger.event.data.text }}"
+```
+
 ### Ambient-Anzeige in Parteifarben
 
 Eine smarte Lampe (Hue, Lifx, ESPHome-LED-Strip) leuchtet in der
@@ -203,7 +252,7 @@ Live-Umfragen und Hochrechnungen.
 
 ### Parlament-Slugs
 
-Home Assistant entfernt Umlaute beim Erzeugen der Entity-IDs **komplett**
+Die Entitäts-IDs stammen aus der Zeit des YAML-Pakets: Home Assistant entfernte damals Umlaute **komplett**
 statt zu transliterieren („Grüne" → `grune`, nicht `gruene`). Die
 finalen Slugs sind:
 
@@ -256,52 +305,30 @@ das Saarland, die selten umfragt werden.
 
 ## Architektur
 
-Ein einzelner REST-Aufruf pro Stunde lädt
+Ein einzelner Abruf pro Stunde lädt
 `https://api.dawum.de/newest_surveys.json` – die kompakte API-Variante
-mit jeweils der neuesten Umfrage pro Institut und Parlament.
+mit jeweils der neuesten Umfrage pro Institut und Parlament. Die
+Integration rechnet daraus wie das frühere Paket: „Umfrage“ ist der Wert
+der jüngsten Umfrage je Parlament, „Trend“ der einfache arithmetische
+Mittelwert über alle Umfragen aller Institute der letzten 14 Tage.
+Weist ein Institut CDU und CSU getrennt aus, werden die Werte je Umfrage
+addiert. Sensoren ohne Wert sind „nicht verfügbar“.
 
-Jeder Sensor rendert seinen Wert direkt aus dem JSON-Response über
-ein `value_template`; ein gleichartiges `availability`-Template schaltet
-den Sensor auf „nicht verfügbar“, wenn es keinen Wert gibt. So entstehen
-keine Fehlermeldungen wegen nicht-numerischer Zustände. Die JSON-Daten werden nicht als Sensor-Attribute
-persistiert; damit umgeht die Lösung das ~16-KB-Limit für
-Sensor-Attribute in Home Assistant, das bei naiven Implementierungen
-mit `json_attributes` zuschlägt.
+Der DAWUM-Wahltrend auf der Website verwendet eine zusätzliche Gewichtung
+nach Aktualität (jüngere Umfragen stärker); die Werte unterscheiden sich
+daher typischerweise um wenige Zehntelprozentpunkte.
 
-Trend-Werte sind ein einfacher arithmetischer Mittelwert über alle
-Umfragen aller Institute der letzten 14 Tage. Der DAWUM-Wahltrend auf
-der Website verwendet eine zusätzliche Gewichtung nach Aktualität
-(jüngere Umfragen stärker); die Werte unterscheiden sich daher
-typischerweise um wenige Zehntelprozentpunkte.
+Neue Umfragen erkennt die Integration an ihrer Kennung in der Datenbank.
+Beim ersten Abruf merkt sie sich nur, was schon da ist; nach einem
+Neustart meldet sie nur Umfragen vom selben Tag.
 
 
 ## Anpassen
 
-Die Datei `packages/dawum_umfragen.yaml` wird von
-`tools/generate_package.py` erzeugt. Größere Anpassungen am besten dort
-vornehmen und das Skript neu ausführen (`python3 tools/generate_package.py`,
-nur Python 3 nötig) – Namen und `unique_id`s bleiben dabei stabil.
-
-### Trend-Zeitraum ändern
-
-Im Generator `TREND_DAYS = 14` anpassen und neu erzeugen. Alternativ in
-der fertigen YAML-Datei in allen Trend-Templates `days=14` ersetzen:
-
-```yaml
-{% set cutoff = (now() - timedelta(days=21)).strftime('%Y-%m-%d') %}
-```
-
-### Aktualisierungsintervall
-
-`scan_interval: 3600` im `rest:`-Block anpassen (Wert in Sekunden).
-Eine stündliche Abfrage ist ausreichend.
-
-### Weitere Parteien aufnehmen
-
-Im Generator die Liste `PARTIES` um eine Zeile ergänzen (Anzeigename,
-Teil der `unique_id`, Icon, DAWUM-Kürzel) und neu erzeugen. Mögliche Kürzel
-sind unter anderem `Freie Wähler`, `SSW`, `BVB/FW`, `Tierschutzpartei`
-und `Sonstige`.
+Parlamente, Parteien, Trend-Zeitraum und Abrufabstand stehen unter
+Einstellungen → Geräte & Dienste → DAWUM Wahlumfragen → Konfigurieren.
+Weitere Parteien (etwa Freie Wähler oder SSW) lassen sich in
+`custom_components/dawum/const.py` in der Liste `PARTEIEN` ergänzen.
 
 
 ## Datenherkunft und Lizenz
@@ -323,9 +350,9 @@ und Hinweise zur Benennung unter
 
 ### Konfigurationscode
 
-Die YAML-Dateien dieses Repositorys stehen unter der MIT-Lizenz
-(siehe [LICENSE](LICENSE)). Sie verarbeiten DAWUM-Daten zur Laufzeit,
-stellen aber selbst keine abgeleitete Datenbank dar.
+Der Quelltext dieses Repositorys steht unter der MIT-Lizenz
+(siehe [LICENSE](LICENSE)). Er verarbeitet DAWUM-Daten zur Laufzeit,
+stellt aber selbst keine abgeleitete Datenbank dar.
 
 
 ## Beitragen

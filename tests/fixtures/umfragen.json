@@ -1,0 +1,174 @@
+{
+ "Database": {
+  "License": {
+   "Name": "ODC Open Database License",
+   "Shortcut": "ODC-ODbL"
+  },
+  "Publisher": "dawum.de",
+  "Last_Update": "2026-11-21T18:00:00+01:00"
+ },
+ "Parliaments": {
+  "0": {
+   "Shortcut": "Bundestag",
+   "Name": "Bundestag"
+  },
+  "2": {
+   "Shortcut": "Bayern",
+   "Name": "Bayerischer Landtag"
+  }
+ },
+ "Institutes": {
+  "1": {
+   "Name": "Institut A"
+  },
+  "2": {
+   "Name": "Institut B"
+  },
+  "3": {
+   "Name": "Institut C"
+  }
+ },
+ "Taskers": {
+  "1": {
+   "Name": "Auftraggeber X"
+  },
+  "2": {
+   "Name": "Auftraggeber Y"
+  }
+ },
+ "Methods": {
+  "1": {
+   "Name": "Telefonisch"
+  }
+ },
+ "Parties": {
+  "1": {
+   "Shortcut": "CDU/CSU",
+   "Name": "Union"
+  },
+  "101": {
+   "Shortcut": "CDU",
+   "Name": "CDU"
+  },
+  "102": {
+   "Shortcut": "CSU",
+   "Name": "CSU"
+  },
+  "2": {
+   "Shortcut": "SPD",
+   "Name": "SPD"
+  },
+  "4": {
+   "Shortcut": "Grüne",
+   "Name": "Grüne"
+  },
+  "3": {
+   "Shortcut": "FDP",
+   "Name": "FDP"
+  },
+  "7": {
+   "Shortcut": "AfD",
+   "Name": "AfD"
+  },
+  "5": {
+   "Shortcut": "Linke",
+   "Name": "Linke"
+  },
+  "23": {
+   "Shortcut": "BSW",
+   "Name": "BSW"
+  },
+  "0": {
+   "Shortcut": "Sonstige",
+   "Name": "Sonstige"
+  }
+ },
+ "Surveys": {
+  "100": {
+   "Date": "2026-11-20",
+   "Survey_Period": {
+    "Date_Start": "2026-11-20",
+    "Date_End": "2026-11-20"
+   },
+   "Surveyed_Persons": "1200",
+   "Parliament_ID": "0",
+   "Institute_ID": "1",
+   "Tasker_ID": "1",
+   "Method_ID": "1",
+   "Results": {
+    "1": 30,
+    "2": 16,
+    "4": 12,
+    "3": 4,
+    "7": 20,
+    "5": 8,
+    "23": 4,
+    "0": 6
+   }
+  },
+  "101": {
+   "Date": "2026-11-15",
+   "Survey_Period": {
+    "Date_Start": "2026-11-15",
+    "Date_End": "2026-11-15"
+   },
+   "Surveyed_Persons": "1200",
+   "Parliament_ID": "0",
+   "Institute_ID": "2",
+   "Tasker_ID": "2",
+   "Method_ID": "1",
+   "Results": {
+    "101": 24,
+    "102": 6,
+    "2": 14,
+    "4": 13,
+    "3": 5,
+    "7": 21,
+    "5": 9,
+    "23": 3,
+    "0": 5
+   }
+  },
+  "102": {
+   "Date": "2026-10-01",
+   "Survey_Period": {
+    "Date_Start": "2026-10-01",
+    "Date_End": "2026-10-01"
+   },
+   "Surveyed_Persons": "1200",
+   "Parliament_ID": "0",
+   "Institute_ID": "3",
+   "Tasker_ID": "1",
+   "Method_ID": "1",
+   "Results": {
+    "1": 40,
+    "2": 20,
+    "4": 10,
+    "3": 5,
+    "7": 15,
+    "5": 5,
+    "0": 5
+   }
+  },
+  "200": {
+   "Date": "2026-11-18",
+   "Survey_Period": {
+    "Date_Start": "2026-11-18",
+    "Date_End": "2026-11-18"
+   },
+   "Surveyed_Persons": "1200",
+   "Parliament_ID": "2",
+   "Institute_ID": "1",
+   "Tasker_ID": "2",
+   "Method_ID": "1",
+   "Results": {
+    "102": 38,
+    "4": 14,
+    "7": 17,
+    "2": 9,
+    "3": 3,
+    "0": 19
+   }
+  }
+ }
+}

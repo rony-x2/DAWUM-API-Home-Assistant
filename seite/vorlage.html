@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAWUM-Wahlumfragen für Home Assistant – Proof of Concept</title>
+  <meta name="description" content="{{BESCHREIBUNG}}">
+  <link rel="canonical" href="{{SEITE}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="poc.deutschkaemer.info">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="DAWUM-Wahlumfragen für Home Assistant">
+  <meta property="og:description" content="{{BESCHREIBUNG}}">
+  <meta property="og:url" content="{{SEITE}}">
+  <meta property="og:image" content="{{SEITE}}og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DAWUM-Wahlumfragen für Home Assistant – Balkenkarte mit Umfragewerten im Dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark light">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f1115">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="seite.css?v={{V_CSS}}">
+{{SCHEMA}}
+</head>
+<body>
+  <header class="kopf">
+    <div class="rahmen">
+      <a class="marke" href="/">poc<span>.deutschkaemer.info</span></a>
+      <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation">{{ikon:menue:ikon auf}}{{ikon:schliessen:ikon zu}}<span class="menue-wort">Menü</span></button>
+      <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="#installieren">Installieren</a>
+        <a href="#sensoren">Sensoren</a>
+        <a href="#karte">Karte</a>
+        <a href="#automationen">Automationen</a>
+        <a href="#beispiele">Beispiele</a>
+        <a href="#quelltext">Quelltext</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="/">Alle PoCs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rahmen">
+    <section class="buehne">
+      <div class="buehne-text">
+        <p class="kicker">Proof of Concept · Home Assistant</p>
+        <h1 class="mit-zeichen">{{ZEICHEN}}<span>DAWUM-Wahlumfragen für Home Assistant</span></h1>
+        <p class="lead">Wahlumfragen zum Bundestag und zu allen Landtagen aus der freien Datenbank von DAWUM im eigenen Smart Home: je Parlament und Partei die jüngste Umfrage und der Trend über 14 Tage als Sensoren mit Verlauf, dazu eine Balkenkarte fürs Dashboard und ein Ereignis, sobald eine neue Umfrage erscheint.</p>
+        <p class="adresse-titel">Installieren im Terminal von Home Assistant</p>
+        <div class="adresse befehl"><code id="befehl">{{BEFEHL}}</code><button class="kopieren" type="button" data-kopie="befehl">Kopieren</button></div>
+        <p class="klein">Danach unter Geräte &amp; Dienste „DAWUM Wahlumfragen“ hinzufügen. Oder über den <a href="#installieren">Marketplace</a>.</p>
+        <div class="anbieter"><span>Enthält</span>
+          <a href="#sensoren">{{ikon:zaehler}}238 Sensoren</a>
+          <a href="#karte">{{ikon:balken}}Dashboard-Karte</a>
+          <a href="#automationen">{{ikon:blitz}}Ereignisse</a>
+          <a href="#automationen">{{ikon:glocke}}Vorlage</a>
+        </div>
+      </div>
+
+      <div class="gespraech vorfuehrung">
+        <div class="gespraech-kopf"><span class="lampe"></span>So sieht das aus<span class="v-hinweis">Daten: DAWUM</span></div>
+        <div class="ha-rahmen">
+          <dawum-card data-demo></dawum-card>
+          <noscript><p class="klein">Die Vorführung braucht JavaScript.</p></noscript>
+        </div>
+        <p class="v-fuss" id="demo-stand" aria-live="polite">Die echte Karte aus der Integration mit den aktuellen Daten von DAWUM; Parlament und Werte lassen sich umschalten wie im Dashboard.</p>
+      </div>
+    </section>
+
+    <ul class="kennzahlen" aria-label="Umfang der Integration">
+      <li><b>17</b><span>Parlamente: Bundestag und alle Landtage</span></li>
+      <li><b>7</b><span>Parteien, um weitere erweiterbar</span></li>
+      <li><b>238</b><span>Sensoren mit Langzeitstatistik</span></li>
+      <li><b>14 Tage</b><span>Trend als Mittelwert, einstellbar</span></li>
+      <li><b>1</b><span>Abruf je Stunde für alles</span></li>
+    </ul>
+
+    <section class="block" id="installieren">
+      <h2>Installieren und einrichten</h2>
+      <p class="breit">Eine eigene Integration, eingerichtet über die Oberfläche und installierbar über den Marketplace. Sie braucht keine weiteren Erweiterungen; die REST-Sensoren und Templates des früheren YAML-Pakets entfallen.</p>
+      <div class="raster drei">
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:paket:ikon logo}}Über den Marketplace</h3>
+          <p class="unter">Home Assistant ab 2026.3, mit Updates</p>
+          <ol class="schritte">
+            <li>Einstellungen → <strong>Marketplace</strong> → Menü ⋮ → <strong>Benutzerdefinierte Repositories</strong>.</li>
+            <li>Adresse <code>{{GITHUB}}</code> eintragen, Typ <strong>Integration</strong>.</li>
+            <li>„DAWUM Wahlumfragen“ installieren und Home Assistant neu starten.</li>
+          </ol>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:konsole:ikon logo}}Im Terminal</h3>
+          <p class="unter">Add-on „Terminal &amp; SSH“ oder eine andere Konsole</p>
+          <pre class="code">{{BEFEHL_ZEILEN}}</pre>
+          <p class="note">Für ein Update denselben Befehl noch einmal.</p>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:regler:ikon logo}}Einrichten</h3>
+          <p class="unter">Einstellungen → Geräte &amp; Dienste</p>
+          <ol class="schritte">
+            <li><strong>Integration hinzufügen</strong> → „DAWUM Wahlumfragen“.</li>
+            <li>Parlamente und Parteien wählen; voreingestellt sind alle.</li>
+            <li>Trend-Zeitraum (14 Tage) und Abrufabstand (60 Minuten) festlegen. Später über <strong>Konfigurieren</strong> ändern.</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="hinweisbox umstieg">
+        <h2>{{ikon:pfeil}}Umstieg vom YAML-Paket</h2>
+        <p>Bis Version 5.0.0 war das Projekt ein YAML-Paket mit REST-Sensor und Templates. Zum Umstieg <code>packages/dawum_umfragen.yaml</code> entfernen, Home Assistant neu starten und die Integration einrichten. Sie übernimmt die Entitäts-IDs des Pakets – <code>sensor.umfrage_…</code> und <code>sensor.trend_…</code> –, damit Karten, Automationen und die Langzeitstatistik ohne Lücke weiterlaufen. Ist das Paket beim Einrichten noch aktiv, weist eine Meldung unter Einstellungen → System → Reparaturen darauf hin.</p>
+      </div>
+    </section>
+
+    <section class="block" id="sensoren">
+      <h2>Was entsteht</h2>
+      <p class="breit">Je Parlament und Partei zwei Sensoren in Prozent, beide mit Verlauf und Langzeitstatistik. Die Namen folgen einem festen Muster, damit sie sich in Karten und Automationen leicht zusammensetzen lassen.</p>
+      <div class="tabelle-rahmen">
+        <table class="tabelle">
+          <thead><tr><th scope="col">Entität</th><th scope="col">Inhalt</th></tr></thead>
+          <tbody>
+            <tr><td><code>sensor.umfrage_&lt;parlament&gt;_&lt;partei&gt;</code></td><td>Wert der jüngsten Umfrage, dazu Institut, Auftraggeber, Datum, Befragte, Methode und Befragungszeitraum</td></tr>
+            <tr><td><code>sensor.trend_&lt;parlament&gt;_&lt;partei&gt;</code></td><td>Mittelwert aller Umfragen der letzten 14 Tage, dazu die Zahl der Umfragen und der Beginn des Zeitraums</td></tr>
+            <tr><td><code>event.dawum_&lt;parlament&gt;_neue_umfrage</code></td><td>löst je neuer Umfrage aus, mit Institut und den Werten aller Parteien</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="raster zwei">
+        <div>
+          <h3 class="zwischen">{{ikon:parlament}} Parlamente</h3>
+          <ul class="slugs">{{PARLAMENTE}}</ul>
+        </div>
+        <div>
+          <h3 class="zwischen">{{ikon:balken}} Parteien</h3>
+          <ul class="slugs">{{PARTEIEN}}</ul>
+          <p class="klein">Werte von CDU und CSU werden je Umfrage zusammengezählt. Die Reihenfolge ist fest und gilt überall gleich; weitere Parteien wie Freie Wähler oder SSW lassen sich in <code>const.py</code> ergänzen.</p>
+        </div>
+      </div>
+      <p class="klein breit">Beispiele: <code>sensor.trend_bundestag_spd</code>, <code>sensor.umfrage_nordrhein_westfalen_cdu_csu</code>, <code>event.dawum_bayern_neue_umfrage</code>. Ein Parlament ohne Umfrage im Zeitraum zeigt „unbekannt“ statt eines veralteten Werts.</p>
+    </section>
+
+    <section class="block" id="karte">
+      <h2>Die Karte fürs Dashboard</h2>
+      <div class="raster zwei-ungleich">
+        <div>
+          <p class="breit">Die Karte kommt mit der Integration: für ein Parlament alle Parteien als Balken in fester Reihenfolge, mit Umschalter zwischen Trend und jüngster Umfrage. Im Dashboard „Karte hinzufügen“ → „DAWUM Wahlumfragen“ wählen; alles lässt sich im Editor einstellen.</p>
+          <ul class="merkmale">
+            <li>{{ikon:haken}}<span>Umschalter Trend/Umfrage und auf Wunsch Auswahl des Parlaments in der Karte</span></li>
+            <li>{{ikon:haken}}<span>Name und Wert stehen neben jedem Balken, die Farbe trägt nie allein die Aussage</span></li>
+            <li>{{ikon:haken}}<span>Institut, Datum und Befragte der Umfrage oder die Zahl der Umfragen im Trend</span></li>
+            <li>{{ikon:haken}}<span>Quellenangabe DAWUM mit Link, wie es die Lizenz verlangt</span></li>
+          </ul>
+          <p class="klein">Wer lieber Bordmittel nutzt: In <a href="{{GITHUB}}/blob/main/lovelace/examples.yaml"><code>lovelace/examples.yaml</code></a> liegen fertige Entitäten-, Verlaufs- und Statistikkarten zum Kopieren.</p>
+        </div>
+        <article class="kachel code-kachel">
+          <p class="prog">{{ikon:code}}Karte in YAML</p>
+          <pre class="code">type: custom:dawum-card
+parlament: bundestag   # Slug wie oben
+art: trend             # oder: umfrage
+umschalter: true
+auswahl: false         # Parlament in der Karte wählbar
+titel: Sonntagsfrage   # optional</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="automationen">
+      <h2>Automationen</h2>
+      <p class="breit">Erscheint zu einem Parlament eine neue Umfrage, löst die Integration ein Ereignis aus, einmal je Umfrage und auch nach einem Neustart nicht doppelt. Die Vorlage macht daraus mit wenigen Klicks eine Benachrichtigung; sie liegt nach der Einrichtung unter Einstellungen → Automationen → Blueprints.</p>
+      <div class="raster zwei">
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:glocke:ikon logo}}Neue Umfrage – Benachrichtigung</h3>
+          <p class="unter">an ein Smartphone oder Tablet mit der Home-Assistant-App</p>
+          <p>Schickt Institut, Auftraggeber und die Werte aller Parteien in fester Reihenfolge; ein Tipp öffnet DAWUM. Die Parlamente lassen sich auswählen, voreingestellt ist der Bundestag.</p>
+          <a class="knopf leise" href="{{IMPORT_UMFRAGE}}">{{ikon:pfeil}}In Home Assistant öffnen</a>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:blitz:ikon logo}}Eigene Automationen</h3>
+          <p class="unter">mit dem Ereignis <code>dawum_neue_umfrage</code> oder den Event-Entitäten</p>
+          <p>Im Ereignis stehen <code>parlament</code>, <code>parlament_id</code>, <code>institut</code>, <code>auftraggeber</code>, <code>datum</code>, <code>befragte</code>, <code>methode</code>, <code>ergebnisse</code> und <code>text</code> (alle Werte als kurzer Satz) bereit.</p>
+          <a class="knopf leise" href="#beispiele">{{ikon:pfeil}}Zu den Beispielen</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="beispiele">
+      <h2>Anwendungsbeispiele</h2>
+      <p class="breit">Ideen zum Kopieren und Anpassen; Namen wie <code>notify.mobile_app_dein_handy</code> oder <code>media_player.kueche</code> durch die eigenen ersetzen. Die Beispiele behandeln alle Parteien gleich und nutzen die Schreibweise <code>triggers:</code>/<code>actions:</code> ab Home Assistant 2024.10.</p>
+      <div class="raster zwei beispiele-ha">
+{{BEISPIELE}}
+      </div>
+      <h3 class="zwischen">Weitere Ideen</h3>
+      <div class="raster drei ideen">
+{{IDEEN}}
+      </div>
+    </section>
+
+    <section class="block" id="aufbau">
+      <h2>Wie es gemacht ist</h2>
+      <div class="raster zwei aufbau-text">
+        <div>
+          <p>Eine eigene Integration in Python, eingerichtet über die Oberfläche. Ein einziger Abruf von <code>newest_surveys.json</code> je Stunde liefert alle Parlamente; daraus entstehen die Werte. „Umfrage“ ist die jüngste Umfrage eines Parlaments, „Trend“ der einfache Mittelwert aller Umfragen der letzten 14 Tage – je Institut die jüngste, so wie DAWUM sie bereitstellt. Neue Umfragen erkennt die Integration an ihrer Kennung und merkt sie sich über einen Neustart hinweg.</p>
+          <p>Bis Version 5.0.0 war das Projekt ein YAML-Paket mit einem REST-Sensor und 238 Template-Sensoren. Version 6.0.0 ersetzt das durch die Integration und rechnet genauso, behält aber die Entitäts-IDs, damit bestehende Karten, Automationen und Statistiken weiterlaufen. Die Karte ist ein eigenes Web-Element ohne fremde Bibliotheken; automatische Tests prüfen Rechnung, Erkennung neuer Umfragen, Einrichtung und die Übernahme aus dem Paket.</p>
+          <p>Die Vorführung oben rechnet im Browser auf dieselbe Weise. Schwesterprojekte nach demselben Bauplan sind <a href="/tagesschau-home-assistant/">Tagesschau für Home Assistant</a> und <a href="/meinungsmache-home-assistant/">Meinungsmache für Home Assistant</a>.</p>
+        </div>
+        <div class="hinweisbox">
+          <h2>Quelle und Rechte</h2>
+          <p>Daten: <a href="https://dawum.de/">DAWUM – Darstellung und Auswertung von Wahlumfragen</a> von Philipp Guttmann, frei nutzbar unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>. Wer Werte weitergibt, etwa als Screenshot, nennt DAWUM als Quelle; Hinweise dazu unter <a href="https://dawum.de/Urheberrecht/">dawum.de/Urheberrecht</a>. Ein herzlicher Dank für die offene Datenbank.</p>
+          <p>Umfragen sind Momentaufnahmen mit statistischer Unsicherheit und keine Vorhersage eines Wahlergebnisses. Die Integration gibt die Werte unverändert und ohne Bewertung wieder.</p>
+          <p><strong>Bearbeitung:</strong> Dennis Deutschkämer. Inoffiziell und nicht mit DAWUM oder den Umfrageinstituten verbunden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="quelltext">
+      <div class="quelltext">
+        <div class="qt-kopf">
+          <h2 class="mit-logo">{{ikon:code:ikon qt-zeichen}}Offener Quelltext</h2>
+          <p>Integration, Karte, Vorlage und diese Seite liegen offen auf GitHub – unter MIT-Lizenz, mit Beschreibung auf Deutsch und Englisch. Fehler und Wünsche gern als Issue.</p>
+          <div class="qt-knoepfe">
+            <a class="knopf" href="{{GITHUB}}">{{ikon:code}}Auf GitHub ansehen</a>
+            <a class="knopf leise" href="{{GITHUB}}/releases">Versionen</a>
+          </div>
+          <p class="qt-pfad">github.com/rony-x2/DAWUM-API-Home-Assistant</p>
+        </div>
+        <ul class="qt-teile">
+          <li><b>Rechnung</b><span>jüngste Umfrage und Trend je Parlament und Partei</span><code>auswertung.py</code></li>
+          <li><b>Abruf und Erkennung</b><span>ein Abruf je Stunde, neue Umfragen einmal melden</span><code>coordinator.py</code></li>
+          <li><b>Entitäten</b><span>Sensoren, Ereignisse, Übernahme aus dem YAML-Paket</span><code>sensor.py · event.py · uebernahme.py</code></li>
+          <li><b>Karte und Vorlage</b><span>Balkenkarte mit Editor, Benachrichtigung</span><code>frontend/dawum-card.js · blueprints/</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="datenschutz">
+      <h2>Datenschutz</h2>
+      <div class="raster drei ds">
+        <div>
+          <h3>Die Integration</h3>
+          <p>Sie läuft vollständig im eigenen Home Assistant und ruft die öffentliche Datei direkt bei api.dawum.de ab. Dabei sieht DAWUM, wie bei jedem Seitenaufruf, die IP-Adresse des Anschlusses. An Dennis Deutschkämer oder andere Dritte gehen keine Daten.</p>
+        </div>
+        <div>
+          <h3>Diese Seite</h3>
+          <p>Die Vorführung lädt die Umfragen über diesen Server, der sie höchstens einmal je Stunde bei DAWUM abruft; der Browser fragt nicht selbst bei DAWUM an. Es wird kein Cookie gesetzt. Die Seite liegt bei der Hetzner Online GmbH, die nur die für den Betrieb nötigen Server-Protokolle führt. Verantwortlich ist Dennis Deutschkämer, Anschrift im <a href="https://plenarprotokolle.digital/impressum.php">Impressum von plenarprotokolle.digital</a>.</p>
+        </div>
+        <div>
+          <h3>GitHub</h3>
+          <p>Der Quelltext liegt bei GitHub (Microsoft). Wer dort ein Issue anlegt oder über den Marketplace installiert, für den gelten die Bedingungen und Datenschutzhinweise von GitHub. Fragen zum Datenschutz bitte an <a href="mailto:dennis@deutschkaemer.info">dennis@deutschkaemer.info</a>.</p>
+          <p class="note">Stand: 22. November 2026.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="rahmen">
+      <p><a href="https://deutschkaemer.info">deutschkaemer.info</a> · <a href="https://dawum.de/">Daten: DAWUM (ODbL)</a> · <a href="{{GITHUB}}">Quelltext auf GitHub</a></p>
+    </div>
+  </footer>
+  <script src="dawum-card.js?v={{V_KARTE}}" defer></script>
+  <script src="seite.js?v={{V_JS}}" defer></script>
+</body>
+</html>

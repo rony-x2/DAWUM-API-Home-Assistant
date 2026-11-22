@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up DAWUM polls",
+        "description": "Opinion polls from the free database at {seite} (licence ODC-ODbL). Each parliament and party gets two sensors: the latest poll and the trend as an average. Entity IDs are the same as with the former YAML package.",
+        "data": {
+          "parlamente": "Parliaments",
+          "parteien": "Parties",
+          "trend_tage": "Trend period",
+          "intervall": "Update interval"
+        },
+        "data_description": {
+          "parlamente": "Bundestag and state parliaments.",
+          "parteien": "Order as in the card.",
+          "trend_tage": "Days averaged for the trend.",
+          "intervall": "In minutes; the data changes a few times a day at most."
+        }
+      }
+    },
+    "error": {
+      "kein_parlament": "Please choose at least one parliament.",
+      "keine_partei": "Please choose at least one party.",
+      "nicht_erreichbar": "The DAWUM API cannot be reached right now. Please try again later.",
+      "ungueltig": "The response of the DAWUM API is unusable."
+    },
+    "abort": {
+      "single_instance_allowed": "DAWUM is already set up. Use “Configure” to change the selection."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adjust DAWUM",
+        "description": "Add or remove parliaments and parties.",
+        "data": {
+          "parlamente": "Parliaments",
+          "parteien": "Parties",
+          "trend_tage": "Trend period",
+          "intervall": "Update interval"
+        },
+        "data_description": {
+          "parlamente": "Bundestag and state parliaments.",
+          "parteien": "Order as in the card.",
+          "trend_tage": "Days averaged for the trend.",
+          "intervall": "In minutes; the data changes a few times a day at most."
+        }
+      }
+    },
+    "error": {
+      "kein_parlament": "Please choose at least one parliament.",
+      "keine_partei": "Please choose at least one party."
+    }
+  },
+  "entity": {
+    "event": {
+      "neue_umfrage": {
+        "name": "New poll",
+        "state_attributes": {
+          "event_type": {
+            "name": "Type",
+            "state": {
+              "umfrage": "Poll"
+            }
+          },
+          "parlament": {
+            "name": "Parliament"
+          },
+          "parlament_id": {
+            "name": "Parliament (ID)"
+          },
+          "umfrage_id": {
+            "name": "Poll (ID)"
+          },
+          "datum": {
+            "name": "Date"
+          },
+          "institut": {
+            "name": "Institute"
+          },
+          "auftraggeber": {
+            "name": "Commissioned by"
+          },
+          "methode": {
+            "name": "Method"
+          },
+          "befragte": {
+            "name": "Respondents"
+          },
+          "zeitraum_von": {
+            "name": "Surveyed from"
+          },
+          "zeitraum_bis": {
+            "name": "Surveyed until"
+          },
+          "ergebnisse": {
+            "name": "Results"
+          },
+          "text": {
+            "name": "Results as text"
+          },
+          "partei": {
+            "name": "Party"
+          },
+          "umfragen": {
+            "name": "Polls"
+          },
+          "seit": {
+            "name": "Since"
+          },
+          "tage": {
+            "name": "Days"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "yaml_paket_aktiv": {
+      "title": "The YAML package for DAWUM is still active",
+      "description": "The former YAML package still provides {anzahl} sensors with the same entity IDs. Please remove packages/dawum_umfragen.yaml and restart Home Assistant; the integration will then take over the entity IDs including their history."
+    }
+  },
+  "exceptions": {
+    "abruf_fehlgeschlagen": {
+      "message": "The DAWUM API could not be fetched."
+    }
+  }
+}

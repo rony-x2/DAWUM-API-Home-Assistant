@@ -1,0 +1,104 @@
+# Vorlage der Integration DAWUM Wahlumfragen (https://github.com/rony-x2/DAWUM-API-Home-Assistant)
+blueprint:
+  name: "DAWUM: Neue Umfrage – Benachrichtigung"
+  description: >-
+    Schickt eine Benachrichtigung an die Companion-App, sobald zu einem der gewählten Parlamente eine neue
+    Umfrage in der DAWUM-Datenbank erscheint – mit Institut, Auftraggeber und den Werten aller Parteien.
+    Daten: DAWUM (dawum.de), Lizenz ODC-ODbL.
+  domain: automation
+  author: Dennis Deutschkämer
+  homeassistant:
+    min_version: "2024.10.0"
+  source_url: https://github.com/rony-x2/DAWUM-API-Home-Assistant/blob/main/custom_components/dawum/blueprints/neue_umfrage.yaml
+  input:
+    auswahl:
+      name: Welche Umfragen?
+      icon: mdi:filter-outline
+      input:
+        parlamente:
+          name: Parlamente
+          description: Es zählen nur Parlamente, die auch in der Integration eingerichtet sind.
+          default: [bundestag]
+          selector:
+            select:
+              multiple: true
+              mode: list
+              options:
+                - label: Bundestag
+                  value: bundestag
+                - label: Baden-Württemberg
+                  value: baden_wuerttemberg
+                - label: Bayern
+                  value: bayern
+                - label: Berlin
+                  value: berlin
+                - label: Brandenburg
+                  value: brandenburg
+                - label: Bremen
+                  value: bremen
+                - label: Hamburg
+                  value: hamburg
+                - label: Hessen
+                  value: hessen
+                - label: Mecklenburg-Vorpommern
+                  value: mecklenburg_vorpommern
+                - label: Niedersachsen
+                  value: niedersachsen
+                - label: Nordrhein-Westfalen
+                  value: nordrhein_westfalen
+                - label: Rheinland-Pfalz
+                  value: rheinland_pfalz
+                - label: Saarland
+                  value: saarland
+                - label: Sachsen
+                  value: sachsen
+                - label: Sachsen-Anhalt
+                  value: sachsen_anhalt
+                - label: Schleswig-Holstein
+                  value: schleswig_holstein
+                - label: Thüringen
+                  value: thueringen
+    ziel:
+      name: Benachrichtigung
+      icon: mdi:cellphone-message
+      input:
+        geraet:
+          name: Gerät
+          description: Ein Smartphone oder Tablet mit der Home-Assistant-App.
+          selector:
+            device:
+              integration: mobile_app
+        kanal:
+          name: Kanal (Android)
+          default: Wahlumfragen
+          selector:
+            text: {}
+
+triggers:
+  - trigger: event
+    event_type: dawum_neue_umfrage
+
+variables:
+  parlamente_wahl: !input parlamente
+  geraet_id: !input geraet
+  kanal: !input kanal
+  dienst: "notify.mobile_app_{{ device_attr(geraet_id, 'name') | slugify }}"
+
+conditions:
+  - "{{ trigger.event.data.parlament_id in parlamente_wahl }}"
+
+actions:
+  - action: "{{ dienst }}"
+    data:
+      title: "Neue Umfrage: {{ trigger.event.data.parlament }}"
+      message: >-
+        {{ trigger.event.data.institut }}{% if trigger.event.data.auftraggeber %} für
+        {{ trigger.event.data.auftraggeber }}{% endif %}: {{ trigger.event.data.text }}
+      data:
+        group: dawum
+        channel: "{{ kanal }}"
+        tag: "dawum-{{ trigger.event.data.parlament_id }}"
+        url: https://dawum.de/
+
+mode: queued
+max: 10

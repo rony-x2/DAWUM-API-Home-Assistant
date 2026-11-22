@@ -1,0 +1,294 @@
+/* DAWUM-Wahlumfragen für Home Assistant – Seitengestaltung (ergänzt /style.css; Grundlage wie bei „Rede mit Meinungsmache“) */
+:root { --breite: 2200px; --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace; --flaeche-2: color-mix(in oklab, var(--flaeche) 70%, var(--bg)); }
+main.rahmen { padding-bottom: 72px; }
+code { font-family: var(--mono); font-size: .9em; }
+.sr-only { position: absolute; }
+.kopf nav { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Bühne: Einleitung und Vorführung nebeneinander */
+.buehne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 3vw, 40px); }
+.buehne h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 18px; }
+h1.mit-zeichen { display: flex; align-items: center; gap: .32em; }
+/* Farben dieser Seite: ein neutrales Schieferblau als Akzent, bewusst keiner Parteifarbe ähnlich. */
+:root { --marke: #6e78b4; --akzent: #9aa3d8; --akzent-text: #b2b9e3; --projekt: #9aa3d8; }
+@media (prefers-color-scheme: light) { :root { --akzent: #4f5a9c; --akzent-text: #434d88; --projekt: #434d88; } }
+.projektzeichen { width: 1.15em; height: 1.15em; flex: none; color: var(--projekt); stroke-width: 1.5; }
+.lead { color: var(--text-2); font-size: clamp(1.02rem, 1.3vw, 1.15rem); margin: 0 0 24px; max-width: 62ch; }
+.adresse-titel { margin: 0 0 6px; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.adresse { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 10px 10px 16px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); max-width: 640px; }
+.adresse code { flex: 1 1 260px; font-size: 1rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+.kopieren { font: 600 .85rem/1 inherit; font-family: inherit; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--akzent); background: color-mix(in oklab, var(--akzent) 14%, transparent); color: var(--text); cursor: pointer; transition: background .2s; }
+.kopieren:hover { background: color-mix(in oklab, var(--akzent) 26%, transparent); }
+.klein { font-size: .88rem; color: var(--text-2); margin: 8px 0 0; }
+.anbieter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 22px; font-size: .88rem; color: var(--text-2); }
+.anbieter > span { margin-right: 4px; }
+.anbieter a { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+.anbieter a:hover, .anbieter a:focus-visible { border-color: var(--akzent); transform: translateY(-1px); }
+.logo { width: 1.15em; height: 1.15em; flex: none; display: block; }
+.logo-breit { height: 1.15em; width: auto; flex: none; display: block; }
+.ikon { width: 1.3em; height: 1.3em; flex: none; display: block; }
+.anbieter .logo-breit { height: 19px; }
+.logo-wort { height: 26px; width: auto; flex: none; display: block; }
+.lm-hell { display: none; }
+@media (prefers-color-scheme: light) { .lm-dunkel { display: none; } .lm-hell { display: block; } }
+
+
+/* Vorführung: Karte und Benachrichtigung */
+.gespraech { padding: 22px clamp(14px, 2.4vw, 26px) 14px; border: 1px solid var(--linie); border-radius: 16px; background: var(--flaeche); box-shadow: 0 18px 50px -30px rgba(0, 0, 0, .55); }
+.gespraech-kopf { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.lampe { width: 8px; height: 8px; border-radius: 50%; background: var(--akzent); animation: lampe 2.4s ease-out infinite; }
+@keyframes ein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lampe { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--akzent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+
+/* Kennzahlen */
+.kennzahlen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.kennzahlen li { padding: 14px 18px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); color: var(--text-2); font-size: .85rem; line-height: 1.35; }
+.kennzahlen b { display: block; margin-bottom: 2px; font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Blöcke */
+.block { padding: clamp(36px, 4.5vw, 64px) 0 0; }
+.block h2 { margin: 0 0 18px; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.25; }
+.block p, .block li { color: var(--text-2); }
+.block strong { color: var(--text); }
+.breit { max-width: 90ch; }
+h3.zwischen { margin: 40px 0 8px; font-size: 1.15rem; }
+.raster { display: grid; gap: 16px; }
+.raster.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.raster.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.raster.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.raster.zwei-ungleich { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
+.raster.zwei .code-kachel, .raster.vier .code-kachel { min-width: 0; }
+.kachel { position: relative; padding: 20px 22px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); scroll-margin-top: 20px; transition: border-color .3s; }
+.kachel:target { border-color: var(--akzent); }
+.kachel h3 { margin: 0; font-size: 1.15rem; }
+.mit-logo { display: flex; align-items: center; gap: 10px; }
+.kachel h3 .logo { width: 22px; height: 22px; }
+.kachel h3 .logo-breit { height: 24px; }
+.unter { margin: 4px 0 12px; font-size: .88rem; }
+.schritte { margin: 0 0 10px; padding-left: 1.3em; }
+.schritte li { margin-bottom: 6px; }
+.note { font-size: .85rem; font-style: italic; }
+.prog { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; font-weight: 600; color: var(--text) !important; }
+.prog .logo, .prog .ikon { width: 18px; height: 18px; }
+.prog .ikon { color: var(--text-2); }
+.prog code { font-weight: 400; font-size: .8rem; color: var(--text-2); }
+pre.code { margin: 0; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--linie); border-radius: 8px; background: var(--bg); font-family: var(--mono); font-size: .8rem; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-kachel .unter { margin-top: -4px; }
+
+/* Ablauf */
+.ablauf { --luecke: 14px; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--luecke); margin: 8px 0 0; padding: 0; }
+.ablauf li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .9rem; line-height: 1.4; }
+.ablauf b { display: block; margin: 10px 0 2px; color: var(--text); font-size: 1rem; }
+.rund { position: relative; z-index: 1; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linie); background: var(--flaeche); color: var(--akzent); }
+.rund .ikon { width: 26px; height: 26px; }
+/* Linie von Kreisrand zu Kreisrand (Kreis 58 px, Abstand 7 px), über die Spaltenlücke hinweg */
+.ablauf li:not(:last-child)::after { content: ""; position: absolute; top: 29px; left: calc(50% + 36px); right: calc(-50% - var(--luecke) + 36px); border-top: 1px dashed var(--linie); }
+/* Punkt wandert als Staffel: jede Strecke 1,5 s, dann übernimmt die nächste; Wege nur in Prozent der Spalte, deshalb überall gleich schnell */
+.ablauf li:not(:last-child)::before { content: ""; position: absolute; top: 26px; left: calc(50% + 36px); width: 6px; height: 6px; border-radius: 50%; background: var(--akzent); opacity: 0; animation: fluss 4.5s linear infinite; animation-delay: calc(var(--n) * 1.5s); }
+@keyframes fluss { 0% { left: calc(50% + 36px); opacity: 0; } 3% { opacity: 1; } 33.3% { left: calc(150% - 28px); opacity: 1; } 38% { left: calc(150% - 28px); opacity: 0; } 100% { left: calc(150% - 28px); opacity: 0; } }
+
+.ablauf-text { max-width: 72ch; margin: 44px auto 0; text-align: center; }
+/* Beispiele, Hinweise */
+.beispiele { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.beispiele li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-left: 3px solid var(--akzent); border-radius: 0 8px 8px 0; background: var(--flaeche); color: var(--text) !important; }
+.beispiele .ikon { width: 18px; height: 18px; margin-top: 3px; color: var(--akzent); }
+.mit-ikon-absatz { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.mit-ikon-absatz > .ikon { width: 22px; height: 22px; margin-top: 2px; color: var(--akzent); }
+.mit-ikon-absatz p { flex: 1; margin-top: 0; }
+
+/* Werkzeuge */
+.werkzeuge { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+.werkzeuge li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); font-size: .92rem; }
+.werkzeuge code { color: var(--text); font-weight: 600; }
+.hinweisbox { padding: 20px 22px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); font-size: .92rem; }
+.hinweisbox h2 { font-size: 1.15rem; }
+.ds h3 { margin: 0 0 6px; font-size: 1rem; }
+.ds p { font-size: .92rem; }
+
+/* Mittlere Breiten */
+@media (max-width: 1100px) {
+  .raster.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kennzahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .buehne { grid-template-columns: 1fr; }
+  .raster.drei, .raster.zwei, .raster.zwei-ungleich { grid-template-columns: 1fr; }
+}
+/* Smartphone */
+@media (max-width: 640px) {
+  .raster.vier { grid-template-columns: 1fr; }
+  .kennzahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kennzahlen li:last-child { grid-column: 1 / -1; }
+  .ablauf { grid-template-columns: 1fr; gap: 0; }
+  .ablauf li { flex-direction: row; text-align: left; gap: 14px; padding: 8px 0; }
+  .ablauf b { margin: 0 0 2px; }
+  .ablauf-text { margin-top: 20px; text-align: left; }
+  .ablauf li:not(:last-child)::after { top: 66px; bottom: -8px; left: 29px; right: auto; border-top: 0; border-left: 1px dashed var(--linie); }
+  .ablauf li:not(:last-child)::before { display: none; }
+  .kachel { padding: 16px; }
+}
+
+
+/* Offener Quelltext */
+.quelltext { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(22px, 4vw, 64px); align-items: center;
+  padding: clamp(22px, 3.2vw, 44px); border: 1px solid var(--linie); border-radius: 18px;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--projekt) 9%, var(--flaeche)) 0%, var(--flaeche) 55%); }
+.quelltext h2 { margin-bottom: 14px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.qt-zeichen { width: 1.15em; height: 1.15em; color: var(--projekt); }
+.qt-kopf > p:first-of-type { margin: 0; font-size: clamp(1rem, 1.2vw, 1.08rem); max-width: 56ch; }
+.qt-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.knopf { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--akzent);
+  background: color-mix(in oklab, var(--akzent) 16%, transparent); color: var(--text); font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
+.knopf .ikon { width: 1.15em; height: 1.15em; color: var(--akzent); }
+.knopf:hover, .knopf:focus-visible { background: color-mix(in oklab, var(--akzent) 28%, transparent); transform: translateY(-1px); }
+.knopf.leise { border-color: var(--linie); background: transparent; }
+.knopf.leise:hover, .knopf.leise:focus-visible { border-color: var(--akzent); }
+.qt-pfad { margin: 12px 0 0; font-family: var(--mono); font-size: .82rem; overflow-wrap: anywhere; }
+.qt-teile { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.qt-teile li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--bg); font-size: .92rem; line-height: 1.45; }
+.qt-teile b { color: var(--text); font-size: 1rem; }
+.qt-teile code { margin-top: auto; padding-top: 4px; font-size: .8rem; color: var(--projekt); }
+@media (max-width: 960px) { .quelltext { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .diagramm .d-quer { display: none; }
+  .diagramm .d-hoch { display: block; }
+  .qt-teile { grid-template-columns: 1fr; }
+  .knopf { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .knopf { transition: none; } .knopf:hover { transform: none; } }
+
+
+/* Sehr schmale Smartphones (320 px): Titel kleiner, Spalte darf schrumpfen */
+@media (max-width: 960px) { .buehne { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 360px) { .buehne h1 { font-size: 7.6vw; } .kennzahlen li { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; } }
+
+/* Menü auf dem Smartphone: Knopf klappt die Navigation auf (nur mit JavaScript; ohne bleiben alle Links sichtbar) */
+.kopf { position: relative; }
+.menue-knopf { display: none; }
+@media (max-width: 640px) {
+  .js .menue-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--linie); border-radius: 999px;
+    background: var(--flaeche); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .js .menue-knopf .ikon { width: 18px; height: 18px; }
+  .js .menue-knopf .zu { display: none; }
+  .js .kopf.offen .menue-knopf .auf { display: none; }
+  .js .kopf.offen .menue-knopf .zu { display: block; }
+  .js .kopf nav { position: absolute; top: 100%; left: 0; right: 0; z-index: 30; display: flex; flex-direction: column; gap: 0;
+    padding: 6px clamp(16px, 4vw, 48px) 12px; background: var(--bg); border-bottom: 1px solid var(--linie);
+    box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .6); opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+  .js .kopf.offen nav { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease; }
+  .js .kopf nav a { display: flex; align-items: center; min-height: 48px; padding: 0 4px; border-bottom: 1px solid var(--linie); font-size: 1.05rem; }
+  .js .kopf nav a:last-child { border-bottom: 0; }
+}
+@media (max-width: 360px) {
+  .js .menue-knopf { width: 44px; padding: 0; justify-content: center; }
+  .js .menue-wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+
+/* ---- Ergänzungen für diese Seite ---- */
+.kachelzeichen { width: 1.05em; height: 1.05em; flex: none; border-radius: .22em; }
+.adresse.befehl code { font-size: .82rem; font-weight: 500; line-height: 1.5; }
+.anbieter a .ikon { width: 1.1em; height: 1.1em; color: var(--akzent); }
+
+/* Tabelle der Entitäten */
+.tabelle-rahmen { overflow-x: auto; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); }
+.tabelle { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabelle th, .tabelle td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--linie); color: var(--text-2); }
+.tabelle thead th { border-top: 0; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.tabelle td:first-child { white-space: nowrap; }
+.tabelle td:first-child code { color: var(--text); }
+@media (max-width: 640px) {
+  .tabelle, .tabelle tbody, .tabelle tr, .tabelle td { display: block; }
+  .tabelle thead { display: none; }
+  .tabelle tr { border-top: 1px solid var(--linie); padding: 10px 14px; }
+  .tabelle tr:first-child { border-top: 0; }
+  .tabelle td { padding: 2px 0; border: 0; }
+  .tabelle td:first-child { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Merkmale der Karte */
+.merkmale { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.merkmale li { display: flex; gap: 10px; align-items: flex-start; }
+.merkmale .ikon { width: 20px; height: 20px; margin-top: 2px; color: var(--akzent); }
+
+
+/* Code nicht umbrechen, sondern seitlich scrollen (YAML bleibt lesbar) */
+pre.code { white-space: pre; overflow-wrap: normal; }
+.raster > *, .buehne > * { min-width: 0; }
+
+/* Anwendungsbeispiele */
+.beispiel h3, .idee h3 { font-size: 1.02rem; }
+.beispiel h3 .ikon, .idee h3 .ikon { width: 22px; height: 22px; color: var(--akzent); }
+.beispiel .unter { margin-bottom: 12px; }
+.beispiel pre.code { margin: 0; flex: 1; }
+.beispiel { display: flex; flex-direction: column; }
+.idee p { margin: 8px 0 0; color: var(--text-2); }
+
+
+/* Vorführung: Nachbau von Regler- und Markdown-Karte im Dashboard */
+.vorfuehrung { display: flex; flex-direction: column; gap: 14px; }
+.vorfuehrung .gespraech-kopf { margin-bottom: 0; }
+.v-hinweis { margin-left: auto; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+  border: 1px dashed var(--linie); color: var(--text-2); }
+.ha-stapel { display: flex; flex-direction: column; gap: 8px; }
+.ha-karte { border-radius: 12px; border: 1px solid var(--linie); background: var(--bg); padding: 14px 16px; }
+.ha-zeile { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 2.2em; align-items: center; gap: 12px; }
+.ha-ikon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--akzent);
+  background: color-mix(in oklab, var(--akzent) 14%, transparent); }
+.ha-ikon .ikon { width: 22px; height: 22px; }
+.ha-zeile label { font-size: .95rem; color: var(--text); white-space: nowrap; }
+.ha-zeile output { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.ha-zeile input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 40px; background: none; cursor: pointer; margin: 0; }
+.ha-zeile input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--akzent) var(--anteil, 33%), var(--linie) var(--anteil, 33%)); }
+.ha-zeile input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--linie); }
+.ha-zeile input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--akzent); }
+.ha-zeile input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%;
+  background: var(--akzent); border: 0; box-shadow: 0 0 0 0 color-mix(in oklab, var(--akzent) 30%, transparent); transition: box-shadow .2s; }
+.ha-zeile input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--akzent); border: 0; }
+.ha-zeile input[type="range"]:focus-visible { outline: none; }
+.ha-zeile input[type="range"]:focus-visible::-webkit-slider-thumb, .ha-zeile input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 8px color-mix(in oklab, var(--akzent) 22%, transparent); }
+.ha-zeile input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 8px color-mix(in oklab, var(--akzent) 22%, transparent); }
+.ha-markdown h2 { display: flex; align-items: center; gap: .5em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.2; }
+.md-zeichen { width: 1.4em; height: 1.4em; border-radius: 3px; }
+.meldung { margin-bottom: 1.1em; }
+.meldung:last-child { margin-bottom: 0; }
+.meldung p { margin: 0; }
+.m-titel { font-weight: 700; line-height: 1.35; }
+.m-link { color: var(--akzent-text); }
+.m-text small { display: block; font-size: .8rem; opacity: .7; margin-top: 3px; line-height: 1.4; }
+.meldung.neu { animation: ein .35s ease both; }
+@media (prefers-reduced-motion: reduce) { .meldung.neu { animation: none; } }
+.v-fuss { margin: 0; font-size: .8rem; color: var(--text-2); }
+
+/* Installieren und Anpassen */
+.schritt { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-size: .85em; font-weight: 700;
+  background: color-mix(in oklab, var(--akzent) 16%, transparent); color: var(--akzent-text); flex: none; }
+.kachel pre.code { margin: 8px 0 12px; }
+.aufklapper { margin-top: 16px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); }
+.aufklapper summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; color: var(--text); font-weight: 600; }
+.aufklapper summary .ikon { width: 18px; height: 18px; color: var(--akzent); }
+.aufklapper[open] summary { border-bottom: 1px solid var(--linie); }
+.aufklapper pre.code { margin: 0; border: 0; border-radius: 0 0 var(--radius) var(--radius); }
+.feedliste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.feedliste li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linie); }
+.feedliste li:first-child { border-top: 0; }
+.feedliste code { font-size: .78rem; color: var(--akzent-text); overflow-wrap: anywhere; text-align: right; }
+.kachel .ikon.logo { color: var(--akzent); }
+.tabelle td:first-child { white-space: normal; color: var(--text); }
+.tabelle td code { color: var(--text); }
+
+/* Rahmen der echten Karte wie im Dashboard; Farben der Seite für die Theme-Variablen der Karte */
+.ha-rahmen { border-radius: 12px; border: 1px solid var(--linie); background: var(--bg); overflow: hidden;
+  --primary-text-color: var(--text); --secondary-text-color: var(--text-2); --divider-color: var(--linie);
+  --primary-color: #5a64a3; --text-primary-color: #fff; --ha-card-header-font-size: 1.2rem; }
+@media (prefers-color-scheme: light) { .ha-rahmen { --primary-color: var(--akzent-text); } }
+.umstieg { margin-top: 18px; }
+.umstieg h2 { display: flex; align-items: center; gap: 8px; }
+.umstieg h2 .ikon { width: 20px; height: 20px; color: var(--akzent); }
+.klein code, .breit code, .tabelle code { overflow-wrap: anywhere; }
+
+.slugs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.slugs li { border: 1px solid var(--linie); border-radius: 999px; padding: 3px 10px; font-size: .82rem; background: var(--flaeche); }
+.slugs code { color: var(--akzent-text); }
