@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Note on data licensing:
-The poll data fetched at runtime from https://dawum.de is licensed under the
-Open Database License (ODbL) by DAWUM (Philipp Guttmann). The MIT license
-above applies only to the YAML configuration files in this repository, not
-to the data they retrieve. See the README for attribution requirements.
