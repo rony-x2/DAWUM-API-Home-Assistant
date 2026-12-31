@@ -8,6 +8,7 @@ bauen.py – baut die Projektseite „DAWUM-Wahlumfragen für Home Assistant“ 
 Die Vorführung zeigt die echte Karte aus custom_components/dawum/frontend mit den aktuellen Daten von DAWUM:
 im Browser über umfragen.php (Zwischenspeicher auf dem Server), ersatzweise mit dem Stand beim Bauen
 (umfragen-stand.json). Die Werte rechnet seite.js genau wie die Integration (auswertung.py).
+umfragen.php braucht PHP 8.6 auf dem Webserver; die Integration selbst braucht kein PHP.
 """
 
 import asyncio

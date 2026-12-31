@@ -34,7 +34,6 @@ function dawum_holen(): ?string
     ]);
     $roh = curl_exec($c);
     $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
-    curl_close($c);
     if ($code !== 200 || !is_string($roh) || $roh === '') {
         return null;
     }
@@ -50,8 +49,13 @@ if ($alter > DAWUM_LEBENSDAUER) {
     $inhalt = dawum_holen();
     if ($inhalt !== null) {
         $tmp = $datei . '.' . getmypid();
-        if (file_put_contents($tmp, $inhalt) !== false) {
-            rename($tmp, $datei);
+        $ctx = stream_context_create(['stream' => ['error_mode' => StreamErrorMode::Exception]]);
+        try {
+            if (file_put_contents($tmp, $inhalt, 0, $ctx) === strlen($inhalt)) {
+                rename($tmp, $datei, $ctx);
+            }
+        } catch (StreamException $e) {   // ohne Zwischenspeicher weiter, die Daten liegen ja vor
+            error_log('dawum umfragen: ' . $e->getMessage());
         }
         $alter = 0;
     }
@@ -69,6 +73,6 @@ if ($inhalt === null || $inhalt === '') {
 }
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=' . max(60, DAWUM_LEBENSDAUER - min($alter, DAWUM_LEBENSDAUER)));
+header('Cache-Control: public, max-age=' . clamp(DAWUM_LEBENSDAUER - $alter, 60, DAWUM_LEBENSDAUER));
 header('X-Content-Type-Options: nosniff');
 echo $inhalt;
